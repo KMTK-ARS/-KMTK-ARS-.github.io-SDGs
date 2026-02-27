@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>圍籬最大面積計算器</title>
+
+<style>
+body{
+    background: linear-gradient(135deg,#dbe6f6,#1e3c72);
+    font-family: Arial, Helvetica, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background: rgba(255,255,255,0.92);
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(0,0,0,0.3);
+    text-align:center;
+    width:380px;
+}
+
+h2{
+    color:#1e3c72;
+}
+
+input{
+    padding:10px;
+    width:85%;
+    border-radius:8px;
+    border:1px solid #999;
+    margin-top:10px;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#1e3c72;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#142b55;
+}
+
+.result{
+    margin-top:20px;
+    font-size:17px;
+    color:#0a1f44;
+    line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>圍籬最大面積計算器</h2>
+
+    <p>請輸入圍籬總長度 (公尺)</p>
+    <input type="number" id="length" placeholder="例如 100">
+
+    <br>
+    <button onclick="calculate()">執行計算</button>
+
+    <div class="result" id="output"></div>
+</div>
+
+<script>
+function calculate(){
+    let L = parseFloat(document.getElementById("length").value);
+
+    if(isNaN(L) || L <= 0){
+        document.getElementById("output").innerHTML = "請輸入正確的長度";
+        return;
+    }
+
+    let side = L / 4;
+    let maxArea = (L * L) / 16;
+
+    document.getElementById("output").innerHTML =
+        "最佳形狀：<b>正方形</b><br>" +
+        "最佳邊長：<b>" + side.toFixed(2) + " 公尺</b><br>" +
+        "最大可圍面積：<br><b>" +
+        maxArea.toFixed(2) +
+        " 平方公尺</b>";
+}
+</script>
+
+</body>
+</html>
